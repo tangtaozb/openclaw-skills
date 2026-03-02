@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Skills 展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        
+        .stat-label {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* 精选推荐模块 */
+        .featured-section {
+            margin: 50px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(123, 44, 191, 0.1) 50%, rgba(255, 107, 107, 0.1) 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .featured-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .featured-title .star {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .featured-subtitle {
+            color: #a0a0a0;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .featured-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color, #00d4ff), transparent);
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .featured-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: #fff;
+        }
+        
+        .featured-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .featured-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        
+        .featured-desc {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .featured-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .feature-tag {
+            font-size: 0.75rem;
+            color: #888;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 5px 12px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color, #00d4ff), transparent);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(0, 212, 255, 0.1);
+        }
+        
+        .skill-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .skill-category {
+            font-size: 0.75rem;
+            color: #888;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        
+        .skill-description {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .skill-location {
+            font-size: 0.75rem;
+            color: #666;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-family: 'Monaco', 'Consolas', monospace;
+        }
+        
+        /* 分类颜色 */
+        .skill-card.feishu { --accent-color: #00d4ff; }
+        .skill-card.wechat { --accent-color: #07c160; }
+        .skill-card.system { --accent-color: #ff6b6b; }
+        .skill-card.browser { --accent-color: #ffa500; }
+        .skill-card.utility { --accent-color: #9b59b6; }
+        
+        .feishu .skill-icon { background: rgba(0, 212, 255, 0.15); }
+        .wechat .skill-icon { background: rgba(7, 193, 96, 0.15); }
+        .system .skill-icon { background: rgba(255, 107, 107, 0.15); }
+        .browser .skill-icon { background: rgba(255, 165, 0, 0.15); }
+        .utility .skill-icon { background: rgba(155, 89, 182, 0.15); }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+        }
+        
+        footer a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .stats { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦞 OpenClaw Skills</h1>
+            <p class="subtitle">智能代理技能库 - 扩展你的 AI 能力</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">可用技能</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">技能分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">可能性</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- 精选推荐 -->
+        <section class="featured-section">
+            <h2 class="featured-title"><span class="star">⭐</span> 精选推荐</h2>
+            <p class="featured-subtitle">最受欢迎的技能，帮你快速上手 OpenClaw</p>
+            <div class="featured-grid">
+                <div class="featured-card wechat">
+                    <span class="featured-badge">热门</span>
+                    <div class="featured-icon" style="background: rgba(7, 193, 96, 0.2);">💬</div>
+                    <div class="featured-name">wechat-auto-python</div>
+                    <p class="featured-desc">微信消息自动化，让日常沟通更高效。支持自动搜索联系人并发送消息。</p>
+                    <div class="featured-features">
+                        <span class="feature-tag">PyAutoGUI</span>
+                        <span class="feature-tag">图像匹配</span>
+                        <span class="feature-tag">自动发送</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card browser">
+                    <span class="featured-badge">必备</span>
+                    <div class="featured-icon" style="background: rgba(255, 165, 0, 0.2);">🌐</div>
+                    <div class="featured-name">cdp-browser-control</div>
+                    <p class="featured-desc">浏览器自动化控制，支持多分身模式。搜索、访问网页一键完成。</p>
+                    <div class="featured-features">
+                        <span class="feature-tag">CDP协议</span>
+                        <span class="feature-tag">多实例</span>
+                        <span class="feature-tag">自动化</span>
+                    </div>
+                </div>
+                
+                <div class="featured-card system">
+                    <span class="featured-badge">核心</span>
+                    <div class="featured-icon" style="background: rgba(255, 107, 107, 0.2);">🛡️</div>
+                    <div class="featured-name">safety-executor</div>
+                    <p class="featured-desc">安全命令执行守护者，保护系统安全，防止危险操作。</p>
+                    <div class="featured-features">
+                        <span class="feature-tag">安全检查</span>
+                        <span class="feature-tag">风险防护</span>
+                        <span class="feature-tag">沙盒模式</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <h2 style="font-size: 1.5rem; margin-bottom: 20px; color: #fff;">📋 全部技能</h2>
+        
+        <div class="skills-grid">
+            <!-- 飞书相关 -->
+            <div class="skill-card feishu">
+                <div class="skill-header">
+                    <div class="skill-icon">📄</div>
+                    <div>
+                        <div class="skill-name">feishu-doc</div>
+                        <span class="skill-category">飞书文档</span>
+                    </div>
+                </div>
+                <p class="skill-description">飞书文档读写操作。当用户提到飞书文档、云文档或 docx 链接时触发。</p>
+                <div class="skill-location">~/extensions/feishu/skills/feishu-doc/</div>
+            </div>
+            
+            <div class="skill-card feishu">
+                <div class="skill-header">
+                    <div class="skill-icon">📁</div>
+                    <div>
+                        <div class="skill-name">feishu-drive</div>
+                        <span class="skill-category">飞书云盘</span>
+                    </div>
+                </div>
+                <p class="skill-description">飞书云存储文件管理。当用户提到云空间、文件夹、网盘时触发。</p>
+                <div class="skill-location">~/extensions/feishu/skills/feishu-drive/</div>
+            </div>
+            
+            <div class="skill-card feishu">
+                <div class="skill-header">
+                    <div class="skill-icon">🔐</div>
+                    <div>
+                        <div class="skill-name">feishu-perm</div>
+                        <span class="skill-category">飞书权限</span>
+                    </div>
+                </div>
+                <p class="skill-description">飞书文档和文件权限管理。当用户提到分享、权限、协作者时触发。</p>
+                <div class="skill-location">~/extensions/feishu/skills/feishu-perm/</div>
+            </div>
+            
+            <div class="skill-card feishu">
+                <div class="skill-header">
+                    <div class="skill-icon">📚</div>
+                    <div>
+                        <div class="skill-name">feishu-wiki</div>
+                        <span class="skill-category">飞书知识库</span>
+                    </div>
+                </div>
+                <p class="skill-description">飞书知识库导航。当用户提到知识库、wiki 或 wiki 链接时触发。</p>
+                <div class="skill-location">~/extensions/feishu/skills/feishu-wiki/</div>
+            </div>
+            
+            <!-- 微信相关 -->
+            <div class="skill-card wechat">
+                <div class="skill-header">
+                    <div class="skill-icon">💬</div>
+                    <div>
+                        <div class="skill-name">wechat-auto-python</div>
+                        <span class="skill-category">微信消息</span>
+                    </div>
+                </div>
+                <p class="skill-description">使用 Python 自动化控制微信桌面客户端发送消息。基于 PyAutoGUI 和 PIL 图像匹配。</p>
+                <div class="skill-location">~/.openclaw/workspace/skills/wechat-auto/</div>
+            </div>
+            
+            <div class="skill-card wechat">
+                <div class="skill-header">
+                    <div class="skill-icon">📞</div>
+                    <div>
+                        <div class="skill-name">wechat-call-python</div>
+                        <span class="skill-category">微信电话</span>
+                    </div>
+                </div>
+                <p class="skill-description">使用 Python 自动化控制微信桌面客户端拨打电话。当用户指定用微信给特定用户打电话时触发。</p>
+                <div class="skill-location">~/.openclaw/workspace/skills/wechat-call-python/</div>
+            </div>
+            
+            <div class="skill-card wechat">
+                <div class="skill-header">
+                    <div class="skill-icon">📎</div>
+                    <div>
+                        <div class="skill-name">wechat-send-file-python</div>
+                        <span class="skill-category">微信文件</span>
+                    </div>
+                </div>
+                <p class="skill-description">使用 Python 自动化控制微信桌面客户端发送文件。支持自动匹配上传按钮选择本地文件。</p>
+                <div class="skill-location">~/.openclaw/workspace/skills/wechat-send-file/</div>
+            </div>
+            
+            <!-- 浏览器 -->
+            <div class="skill-card browser">
+                <div class="skill-header">
+                    <div class="skill-icon">🌐</div>
+                    <div>
+                        <div class="skill-name">cdp-browser-control</div>
+                        <span class="skill-category">浏览器控制</span>
+                    </div>
+                </div>
+                <p class="skill-description">通过 Chrome DevTools Protocol 控制浏览器进行网页访问和搜索。支持多实例浏览器分身。</p>
+                <div class="skill-location">~/.openclaw/workspace/skills/cdp-browser-control/</div>
+            </div>
+            
+            <!-- 系统工具 -->
+            <div class="skill-card system">
+                <div class="skill-header">
+                    <div class="skill-icon">🛡️</div>
+                    <div>
+                        <div class="skill-name">safety-executor</div>
+                        <span class="skill-category">安全执行</span>
+                    </div>
+                </div>
+                <p class="skill-description">系统命令执行安全指南。保护系统完整性，防止潜在有害操作，遵循核心原则和限制原则。</p>
+                <div class="skill-location">~/.openclaw/workspace/skills/safety-executor/</div>
+            </div>
+            
+            <div class="skill-card system">
+                <div class="skill-header">
+                    <div class="skill-icon">🔧</div>
+                    <div>
+                        <div class="skill-name">skill-creator</div>
+                        <span class="skill-category">技能创建</span>
+                    </div>
+                </div>
+                <p class="skill-description">创建或更新 AgentSkills。用于设计、构建和打包技能，包含脚本、引用和资源。</p>
+                <div class="skill-location">~/.openclaw/workspace/skills/skill-creator/</div>
+            </div>
+            
+            <!-- 实用工具 -->
+            <div class="skill-card utility">
+                <div class="skill-header">
+                    <div class="skill-icon">🔍</div>
+                    <div>
+                        <div class="skill-name">find-skills</div>
+                        <span class="skill-category">技能发现</span>
+                    </div>
+                </div>
+                <p class="skill-description">帮助用户发现和安装代理技能。当用户问"如何做某事"或"有没有技能可以..."时触发。</p>
+                <div class="skill-location">~/.agents/skills/find-skills/</div>
+            </div>
+            
+            <div class="skill-card utility">
+                <div class="skill-header">
+                    <div class="skill-icon">🌤️</div>
+                    <div>
+                        <div class="skill-name">weather</div>
+                        <span class="skill-category">天气查询</span>
+                    </div>
+                </div>
+                <p class="skill-description">获取当前天气和天气预报。无需 API 密钥即可使用。</p>
+                <div class="skill-location">~/.openclaw/workspace/skills/weather/</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>
+                🦞 <a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw</a> · 
+                📖 <a href="https://docs.openclaw.ai" target="_blank">文档</a> · 
+                🎯 <a href="https://clawhub.com" target="_blank">技能市场</a> · 
+                💬 <a href="https://discord.com/invite/clawd" target="_blank">社区</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+                Powered by Molili · Generated at 2026-03-02
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
